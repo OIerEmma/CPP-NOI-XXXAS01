@@ -19,9 +19,7 @@ public:
 };
 // 输入一个数组，转换为一条双链表
 DoublyListNode<int>* createDoublyLinkedList(vector<int> arr) {
-    if (arr.empty()) {
-        return nullptr;
-    }
+    if (arr.empty()) return nullptr;
     DoublyListNode<int>* head = new DoublyListNode<int>(arr[0]);
     DoublyListNode<int>* cur = head;
     for (int i = 1; i < arr.size(); i++) {
@@ -81,5 +79,35 @@ int main() {
     p->next = newNode;
     // 现在的链表：0 -> 1 -> 2 -> 66 -> 3 -> 4 -> 5 -> 6
     printLinkedList(head);
+    // 删
+    // 1.删除第4个节点
+    // 先找到第3个节点
+    DoublyListNode<int>* p2 = head;
+    for (int i = 0; i < 2; i++) p2 = p2->next;
+    // 现在p指向第3个节点，我们将它后面的那个节点摘除出去
+    DoublyListNode<int>* toDelete = p2->next;
+    // 把toDelete从链表中摘除
+    p2->next = toDelete->next;
+    toDelete->next->prev = p2;
+    // 把toDelete的前后指针都置为nullptr是个好习惯（可选）
+    toDelete->next = nullptr;
+    toDelete->prev = nullptr;
+    // 现在的链表：0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6
+    // 2.删除头节点
+    DoublyListNode<int>* toDelete2 = head;
+    head = head->next;
+    head->prev = nullptr;
+    // 清理已删除节点的指针
+    toDelete2->next = nullptr;
+    // 现在的链表：1 -> 2 -> 3 -> 4 -> 5 -> 6
+    // 3.删除尾节点
+    DoublyListNode<int>* p3 = head;
+    while (p3->next != nullptr) p3 = p3->next;
+    // 现在p指向尾节点
+    // 把尾节点从链表中摘除
+    p3->prev->next = nullptr;
+    // 把删除节点的指针断开是个好习惯（可选）
+    p3->prev = nullptr;
+    // 现在的链表：1 -> 2 -> 3 -> 4 -> 5
     return 0;
 }
