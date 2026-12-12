@@ -25,7 +25,7 @@ void dfs(int u) {
     ans[++cnt] = u;
 }
 
-int main() {      Z
+int main() {
     cin >> n;
     for (int i = 1; i <= n; i++) {
         char a, b;
