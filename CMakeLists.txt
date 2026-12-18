@@ -3,11 +3,8 @@ project(CPP-NOI-XXXAS01)
 
 set(CMAKE_CXX_STANDARD 14)
 
-# macOS (Apple Clang + libc++) 不支持 GCC 的 <bits/stdc++.h>，
-# 引入本地 include/ 目录提供兼容实现，使全项目仍可使用“万能头”写法
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
-
-add_executable(CPP-NOI-XXXAS01 src/main.cpp)
+add_executable(CPP-NOI-XXXAS01 src/main.cpp
+)
 
 # 递归遍历所有的 cpp 文件
 file(GLOB_RECURSE files "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
