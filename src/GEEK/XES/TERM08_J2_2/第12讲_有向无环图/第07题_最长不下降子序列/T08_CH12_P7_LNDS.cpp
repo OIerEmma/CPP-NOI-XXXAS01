@@ -4,20 +4,17 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-const int N = 100010;
-int n, m, a[N], in[N], out[N];
+const int N = 100010, A = 10;
+int n, m, a[N], in[N], dp[N][A + 1];
 vector<int> g[N];
-struct node {
-    int len, w;
-} dp[N];
 
 int main() {
     cin >> n >> m;
-    for (int i = 1; i <= n; i++) cin >> a[i], dp[i] = {1, a[i]};
+    for (int i = 1; i <= n; i++) cin >> a[i], dp[i][a[i]] = 1;
     for (int i = 1, u, v; i <= m; i++) {
         cin >> u >> v;
         g[u].push_back(v);
-        in[v]++; out[u]++;
+        in[v]++;
     }
 
     queue<int> q;
@@ -25,14 +22,11 @@ int main() {
     int ans = 0;
     while (!q.empty()) {
         int u = q.front(); q.pop();
-        // LNDS
-        ans = max(ans, dp[u].len);
+        for (int i = 1; i <= A; i++) ans = max(ans, dp[u][i]);
         for (int v : g[u]) {
-            if (a[v] >= dp[u].w && dp[v].len <= dp[u].len + 1) {
-                if (dp[v].len == dp[u].len + 1) dp[v].w = min(dp[v].w, a[v]);
-                else dp[v].w = a[v];
-                dp[v].len = dp[u].len + 1;
-            }
+            // LNDS
+            for (int i = 1; i <= a[v]; i++) dp[v][a[v]] = max(dp[v][a[v]], dp[u][i] + 1);
+            for (int i = 1; i <= A; i++) dp[v][i] = max(dp[v][i], dp[u][i]);
             in[v]--;
             if (!in[v]) q.push(v);
         }
